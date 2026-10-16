@@ -11,7 +11,12 @@ class MoneyTest {
     @Test
     void equalAmountsAreEqual() {
         // TODO: 10.5 EUR equals 10.50 EUR, but not 10.50 USD
-        fail("TODO");
+        Money m1 = new Money(10.5, "EUR");
+        Money m2 = new Money(10.50, "EUR");
+        Money m3 = new Money(10.50, "USD");
+
+        assertEquals(m1, m2);
+        assertNotEquals(m1, m3);
     }
 
     @Test
