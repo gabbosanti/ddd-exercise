@@ -9,4 +9,18 @@ public record CurrencyImpl(
 ) implements Currency {
 
 
+    @Override
+    public String getName() {
+        return "";
+    }
+
+    @Override
+    public Character getSymbol() {
+        return null;
+    }
+
+    @Override
+    public String getAcronym() {
+        return "";
+    }
 }

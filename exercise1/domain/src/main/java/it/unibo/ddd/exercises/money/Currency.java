@@ -2,13 +2,13 @@ package it.unibo.ddd.exercises.money;
 
 //Value Object
 public interface Currency {
-    //Name Euro
+    //Name (es. Euro)
     String getName();
 
-    //Symbol EUR
+    //Symbol (es. £)
     Character getSymbol();
 
-    //Acronym (è una "chiave primaria")
+    //Acronym (es. EUR)
     String getAcronym();
 
 }
