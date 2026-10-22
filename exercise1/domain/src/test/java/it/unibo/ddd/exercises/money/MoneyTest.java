@@ -4,10 +4,12 @@ import it.unibo.ddd.exercises.money.impl.CurrencyFactoryImpl;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
+import java.math.BigDecimal;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 // Remove @Disabled once the types under test exist (cf. step 2 of exercise1/walkthrough.md)
-@Disabled("TODO: not implemented yet")
+//@Disabled("TODO: not implemented yet")
 class MoneyTest {
 
     private final CurrencyFactory factory = new CurrencyFactoryImpl();
@@ -15,12 +17,20 @@ class MoneyTest {
     @Test
     void equalAmountsAreEqual() {
         // TODO: 10.5 EUR equals 10.50 EUR, but not 10.50 USD
-        Currency c1 = factory.currency("10.5", '€', "EUR");
-        Currency c2 = factory.currency("10.50", '€', "EUR");
-        Currency c3 = factory.currency("10.50", '$', "USD");
+        Currency euro = factory.currency("Euro", '€', "EUR");
+        Currency usDollar = factory.currency("US Dollar", '$', "USD");
 
-        assertEquals(c1, c2);
-        assertNotEquals(c1, c3);
+        BigDecimal euroValue1 = new BigDecimal("10.5");
+        BigDecimal euroValue2 = new BigDecimal("10.50");
+        BigDecimal usDollarValue = new BigDecimal("10.5");
+
+        Money m1 = factory.money(euro, euroValue1);
+        Money m2 = factory.money(euro, euroValue2);
+        Money m3 = factory.money(usDollar, usDollarValue);
+
+        assertEquals(m1, m2);
+        assertNotEquals(m1, m3);
+
     }
 
     @Test

@@ -8,19 +8,16 @@ public record CurrencyImpl(
     String acronym
 ) implements Currency {
 
-
     @Override
     public String getName() {
-        return "";
+        return this.name;
     }
 
     @Override
     public Character getSymbol() {
-        return null;
+        return this.symbol;
     }
 
     @Override
-    public String getAcronym() {
-        return "";
-    }
+    public String getAcronym() { return this.acronym; }
 }

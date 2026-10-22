@@ -8,6 +8,8 @@ public interface CurrencyFactory {
     Currency currency(String name, Character symbol, String acronym);
 
     //Crea un value-object Money
+    Money money(Currency currency, BigDecimal value);
+
 
 
 }
