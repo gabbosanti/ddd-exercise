@@ -9,7 +9,7 @@ import static org.junit.jupiter.api.Assertions.*;
 @Disabled("TODO: not implemented yet")
 class ProductsTest {
     @Test
-    void productsAreEqualIffTheirIdentifiersAreEqual() {
+    void productsAreEqualIfTheirIdentifiersAreEqual() {
         // TODO: two products with the same identifier are equal, even if their prices differ
         fail("TODO");
     }
