@@ -10,8 +10,9 @@ public record MoneyImpl(
     BigDecimal value
 ) implements Money {
 
-    public MoneyImpl {
-        this.value = BigDecimal.stripTrailingZeros(value);
+    public MoneyImpl(Currency currency, BigDecimal value) {
+        this.currency = currency;
+        this.value = value.stripTrailingZeros();
     }
 
     @Override
@@ -22,5 +23,13 @@ public record MoneyImpl(
     @Override
     public BigDecimal getValue() {
         return this.value;
+    }
+
+    @Override
+    public Money sum(Money other) {
+        if(this.currency != other.getCurrency()) {
+            throw new IllegalArgumentException();
+        }
+        return new MoneyImpl(this.currency, this.value.add(other.getValue()));
     }
 }

@@ -9,4 +9,8 @@ public interface Money {
 
     //Decimal value
     BigDecimal getValue();
+
+    //Sum Money to another
+    Money sum(Money other);
+
 }

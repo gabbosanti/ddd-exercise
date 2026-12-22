@@ -1,6 +1,6 @@
 package it.unibo.ddd.exercises.money;
 
-import it.unibo.ddd.exercises.money.impl.CurrencyFactoryImpl;
+import it.unibo.ddd.exercises.money.impl.MoneyFactoryImpl;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
@@ -12,16 +12,16 @@ import static org.junit.jupiter.api.Assertions.*;
 //@Disabled("TODO: not implemented yet")
 class MoneyTest {
 
-    private final CurrencyFactory factory = new CurrencyFactoryImpl();
+    private final MoneyFactory factory = new MoneyFactoryImpl();
 
     @Test
     void equalAmountsAreEqual() {
-        // TODO: 10.5 EUR equals 10.50 EUR, but not 10.50 USD
+        // DONE: 10.5 EUR equals 10.50 EUR, but not 10.50 USD
         Currency euro = factory.currency("Euro", '€', "EUR");
         Currency usDollar = factory.currency("US Dollar", '$', "USD");
 
-        BigDecimal euroValue1 = new BigDecimal("10.5");
-        BigDecimal euroValue2 = new BigDecimal("10.50");
+        BigDecimal euroValue1 = new BigDecimal("10.50");
+        BigDecimal euroValue2 = new BigDecimal("10.5");
         BigDecimal usDollarValue = new BigDecimal("10.5");
 
         Money m1 = factory.money(euro, euroValue1);
@@ -34,17 +34,36 @@ class MoneyTest {
     }
 
     @Test
-    @Disabled
     void operationsReturnNewValues() {
-        // TODO: summing or multiplying returns a new value, leaving the original one unchanged
-        fail("TODO");
+        // DONE : summing or multiplying returns a new value, leaving the original one unchanged
+        Currency euro = factory.currency("Euro", '€', "EUR");
+
+        BigDecimal euroValue1 = new BigDecimal("10.50");
+        BigDecimal euroValue2 = new BigDecimal("9.5");
+        BigDecimal sumValue = new BigDecimal("20");
+
+        Money m1 = factory.money(euro, euroValue1);
+        Money m2 = factory.money(euro, euroValue2);
+        Money m3 = m1.sum(m2);
+        Money sumMoney = factory.money(euro, sumValue);
+
+        assertEquals(m3, sumMoney);
+        assertNotEquals(m1, m3);
+
     }
 
     @Test
-    @Disabled
     void cannotSumDifferentCurrencies() {
-        // TODO: summing EUR and USD fails
-        fail("TODO");
+        Currency euro = factory.currency("Euro", '€', "EUR");
+        Currency usDollar = factory.currency("US Dollar", '$', "USD");
+
+        BigDecimal euroValue = new BigDecimal("10.50");
+        BigDecimal usDollarValue = new BigDecimal("10.5");
+
+        Money m1 = factory.money(euro, euroValue);
+        Money m2 = factory.money(usDollar, usDollarValue);
+
+        assertThrows(IllegalArgumentException.class, () -> m1.sum(m2));
     }
 
     @Test

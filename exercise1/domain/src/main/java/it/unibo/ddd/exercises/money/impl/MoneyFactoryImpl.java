@@ -1,12 +1,12 @@
 package it.unibo.ddd.exercises.money.impl;
 
 import it.unibo.ddd.exercises.money.Currency;
-import it.unibo.ddd.exercises.money.CurrencyFactory;
+import it.unibo.ddd.exercises.money.MoneyFactory;
 import it.unibo.ddd.exercises.money.Money;
 
 import java.math.BigDecimal;
 
-public class CurrencyFactoryImpl implements CurrencyFactory {
+public class MoneyFactoryImpl implements MoneyFactory {
 
     @Override
     public Currency currency(String name, Character symbol, String acronym) {

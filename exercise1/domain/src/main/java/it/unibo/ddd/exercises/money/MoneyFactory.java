@@ -2,7 +2,7 @@ package it.unibo.ddd.exercises.money;
 
 import java.math.BigDecimal;
 
-public interface CurrencyFactory {
+public interface MoneyFactory {
 
     //Crea un value-object Currency
     Currency currency(String name, Character symbol, String acronym);

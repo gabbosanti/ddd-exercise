@@ -11,7 +11,7 @@ public interface CustomerFactory {
      *
      * @param birthPlace the name of an Italian municipality, e.g. {@code "Roma"},
      *                   possibly followed by the province, e.g. {@code "Castro (LE)"}, if ambiguous
-     * @throws IllegalArgumentException if the birth place is unknown or ambiguous
+     * @throws IllegalArgumentException if the birthplace is unknown or ambiguous
      */
     TaxCode computeTaxCode(String name, String surname, LocalDate birthDate, Gender gender, String birthPlace);
 

@@ -32,8 +32,16 @@ Nouns are candidate _types_, verbs are candidate _operations_ (or _events_, when
 |---------------|-------------------------------------------------|----------------|
 | Customer      | a person or a company buying products           | entity         |
 | Tax code      | identifier of a person                          | value object   |
+| VAT number  | identifier of a company   | value object     |
 | Customer registry | where customers are stored and looked up    | repository     |
-| ...           | ...                                             | ...            |
+| Customer factory | where customers and related objects are created | factory     |
+| Product | an item that a customer can purchase| entity      |
+| Currency |     |      |
+|  |     |      |
+|  |     |      |
+|  |     |      |
+|  |     |      |
+|  |     |      |
 
 To choose the building block, ask:
 
